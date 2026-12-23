@@ -26,9 +26,40 @@ const App: React.FC = () => {
   const [selectedProductId, setSelectedProductId] = useState<string | undefined>(undefined);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(() => {
+    if (typeof window !== 'undefined') {
+      const param = new URLSearchParams(window.location.search).get('lang');
+      if (param === 'ar' || param === 'en') return param;
+    }
+    return 'en';
+  });
   const [isChatOpen, setIsChatOpen] = useState(false);
   const t = TRANSLATIONS[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    const currentUrl = language === 'en' && !new URLSearchParams(window.location.search).get('lang')
+      ? baseUrl
+      : `${baseUrl}?lang=${language}`;
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = currentUrl;
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = currentUrl;
+
+    const altEn = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="en"]');
+    if (altEn) altEn.href = `${baseUrl}?lang=en`;
+
+    const altAr = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="ar"]');
+    if (altAr) altAr.href = `${baseUrl}?lang=ar`;
+
+    const altDefault = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="x-default"]');
+    if (altDefault) altDefault.href = baseUrl;
+  }, [language]);
 
   const handleNavigate = (view: AppView, productId?: string) => {
     setCurrentView(view);
@@ -62,7 +93,15 @@ const App: React.FC = () => {
   };
 
   const toggleLanguage = () => {
-    setLanguage(prev => prev === 'en' ? 'ar' : 'en');
+    setLanguage(prev => {
+      const next: Language = prev === 'en' ? 'ar' : 'en';
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', next);
+        window.history.replaceState({}, '', url.toString());
+      }
+      return next;
+    });
   };
 
   useEffect(() => {

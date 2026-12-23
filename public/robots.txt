@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Allow AI search and answer engines
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://ais-pre-sf2mectccybyw4dciysbai-129536286669.europe-west2.run.app/sitemap.xml

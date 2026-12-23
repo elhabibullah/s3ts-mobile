@@ -1,0 +1,29 @@
+{
+  "id": "be.banuhashim.enterprise.sumamah",
+  "name": "S3Ts Tech 3.0 — SUMĀMAH",
+  "short_name": "SUMĀMAH",
+  "description": "Official site for S3Ts Pro 3.0, SUMĀMAH F, and SUMĀMAH Aura — the Zero Battery, 100% solar-powered, holographic, satellite-connected ecosystem by Banu Hashim Enterprise.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "categories": ["technology", "shopping", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
