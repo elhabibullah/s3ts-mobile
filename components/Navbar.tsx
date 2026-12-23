@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, ShoppingBag, User, Menu, X, Globe } from 'lucide-react';
 import { NAV_ITEMS } from '../constants';
 import { Language, AppView } from '../types';
+import PWAInstallButton from './PWAInstallButton';
 
 interface NavbarProps {
   onNavigate: (view: AppView, productId?: string) => void;
@@ -104,7 +105,8 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, cartCount = 0, currentView,
                 <span className={`absolute -bottom-2 left-0 w-full h-[1px] bg-black scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${language === 'ar' ? 'origin-right' : 'origin-left'}`}></span>
               </button>
             ))}
-            <div className={`flex items-center gap-6 ${language === 'ar' ? 'border-r pr-6' : 'border-l pl-6'} border-gray-300/30`}>
+            <div className={`flex items-center gap-4 xl:gap-5 ${language === 'ar' ? 'border-r pr-4 xl:pr-6' : 'border-l pl-4 xl:pl-6'} border-gray-300/30`}>
+                <PWAInstallButton language={language} compact />
                 <button className="hover:opacity-60 transition-opacity">
                   <Search size={18} strokeWidth={1} />
                 </button>
@@ -132,7 +134,8 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, cartCount = 0, currentView,
             </div>
           </div>
 
-           <div className="flex lg:hidden items-center justify-end gap-4 flex-1 z-50">
+           <div className="flex lg:hidden items-center justify-end gap-3 flex-1 z-50">
+               <PWAInstallButton language={language} compact />
                <button onClick={() => onNavigate('cart')} className="hover:opacity-60 relative">
                   <ShoppingBag size={20} strokeWidth={1} />
                   {cartCount > 0 && (

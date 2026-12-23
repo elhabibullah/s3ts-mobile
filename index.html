@@ -51,6 +51,20 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png" />
     <link rel="apple-touch-icon" sizes="512x512" href="/icon-512x512.png" />
 
+    <!-- Early PWA install prompt capture for instant 1-click native install -->
+    <script>
+      window.__pwaInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        window.__pwaInstallPrompt = event;
+        window.dispatchEvent(new CustomEvent('pwa-prompt-ready', { detail: event }));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__pwaInstallPrompt = null;
+        window.dispatchEvent(new CustomEvent('pwa-installed'));
+      });
+    </script>
+
     <!-- Structured Data (Schema.org JSON-LD) -->
     <script type="application/ld+json">
       {
