@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sumamah-s3ts-v1';
+const CACHE_NAME = 'sumamah-s3ts-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
